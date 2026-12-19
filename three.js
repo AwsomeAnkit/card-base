@@ -10,6 +10,7 @@ const container =
 /* ==============================
        CONTROL WAVING SPEED
 ============================== */
+
 function updateStudentWaving(character) {
 
     if (!character.classList.contains("arrived")) {
@@ -47,8 +48,6 @@ function toggleCard() {
     toggleButton.setAttribute(
         "aria-expanded", String(isOpen)
     );
-
-    // Update waving speed after opening or closing.
 
     container.querySelectorAll(".student.arrived")
         .forEach(updateStudentWaving);
@@ -182,8 +181,6 @@ students.forEach((student, index) => {
 
     character.className = "student";
 
-    // Detect when the student finishes walking.
-
     character.addEventListener("animationend", (event) => {
 
         if (
@@ -192,8 +189,6 @@ students.forEach((student, index) => {
         ) {
 
             character.classList.add("arrived");
-
-            // Start waving at the correct speed.
 
             updateStudentWaving(character);
 
@@ -249,9 +244,6 @@ students.forEach((student, index) => {
 
     `;
 
-    // Boys enter from the left.
-    // Girls enter from the right.
-
     const group = student.gender === "boy"
         ? "leftStudents"
         : "rightStudents";
@@ -263,7 +255,7 @@ students.forEach((student, index) => {
 
 
 /* ==============================
-        AUTOMATIC SCREEN FIT
+       MOBILE DEVICE DETECTION
 ============================== */
 
 const cheeringCrowd =
@@ -273,7 +265,38 @@ const cardStage =
     document.querySelector(".card-stage");
 
 
+// Detect small screens and touchscreen devices.
+
+const singlePageQuery = window.matchMedia(
+    "(max-width: 760px), (hover: none) and (pointer: coarse)"
+);
+
+
+// Detect touchscreen input even in Desktop Site mode.
+
+let touchInputUsed = false;
+
+function useSinglePageCard() {
+
+    return singlePageQuery.matches || touchInputUsed;
+
+}
+
+
+/* ==============================
+        AUTOMATIC SCREEN FIT
+============================== */
+
 function fitEverything() {
+
+    // Use the correct opening mode.
+
+    const singlePage = useSinglePageCard();
+
+    container.classList.toggle(
+        "single-page-card", singlePage
+    );
+
 
     // Keep all 11 students in one row.
 
@@ -295,11 +318,10 @@ function fitEverything() {
     );
 
 
-    // Adjust the card depending on screen size.
+    // Desktop uses two pages.
+    // Phones use one page, including Desktop Site mode.
 
-    const spread = window.matchMedia(
-        "(min-width: 761px)"
-    ).matches ? 2 : 1;
+    const spread = singlePage ? 1 : 2;
 
     const cardWidth = card.offsetWidth;
 
@@ -332,7 +354,76 @@ function fitEverything() {
 
 fitEverything();
 
-window.addEventListener("resize", fitEverything);
+window.addEventListener(
+    "resize", fitEverything
+);
+
+window.addEventListener(
+    "orientationchange", fitEverything
+);
+
+
+/* ==============================
+       SCREEN MODE CHANGES
+============================== */
+
+if (singlePageQuery.addEventListener) {
+
+    singlePageQuery.addEventListener(
+        "change", fitEverything
+    );
+
+} else if (singlePageQuery.addListener) {
+
+    singlePageQuery.addListener(fitEverything);
+
+}
+
+
+/* ==============================
+       TOUCHSCREEN FALLBACK
+============================== */
+
+function activateTouchMode() {
+
+    if (!touchInputUsed) {
+
+        touchInputUsed = true;
+
+        fitEverything();
+
+    }
+
+}
+
+document.addEventListener("pointerdown", (event) => {
+
+    if (event.pointerType === "touch") {
+
+        activateTouchMode();
+
+    }
+
+}, {
+    capture: true,
+    passive: true
+});
+
+
+// Support older touchscreen browsers.
+
+if (!("PointerEvent" in window)) {
+
+    document.addEventListener(
+        "touchstart",
+        activateTouchMode,
+        {
+            capture: true,
+            passive: true
+        }
+    );
+
+}
 
 
 /* ==============================
