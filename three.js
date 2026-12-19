@@ -1,286 +1,366 @@
+const card = document.getElementById("card");
 
-        const card = document.getElementById("card");
+const toggleButton =
+    document.getElementById("toggleButton");
 
-        const toggleButton =
-            document.getElementById("toggleButton");
+const container =
+    document.querySelector(".main-container");
 
-        const container =
-            document.querySelector(".main-container");
 
-        function toggleCard() {
+/* ==============================
+       CONTROL WAVING SPEED
+============================== */
+function updateStudentWaving(character) {
 
-            card.classList.toggle("open");
+    if (!character.classList.contains("arrived")) {
+        return;
+    }
 
-            const isOpen = card.classList.contains("open");
+    const isOpen = card.classList.contains("open");
 
-            container.classList.toggle("celebrating", isOpen);
+    character.querySelector(".kid-arm.left")
+        .style.animationDuration =
+            isOpen ? "0.55s" : "0.95s";
 
-            toggleButton.textContent =
-                isOpen ? "Close Card" : "Open Card";
+    character.querySelector(".kid-arm.right")
+        .style.animationDuration =
+            isOpen ? "0.65s" : "1.1s";
 
-            toggleButton.setAttribute(
-                "aria-expanded", isOpen
-            );
+}
+
+
+/* ==============================
+       OPEN AND CLOSE CARD
+============================== */
+
+function toggleCard() {
+
+    card.classList.toggle("open");
+
+    const isOpen = card.classList.contains("open");
+
+    container.classList.toggle("celebrating", isOpen);
+
+    toggleButton.textContent =
+        isOpen ? "Close Card" : "Open Card";
+
+    toggleButton.setAttribute(
+        "aria-expanded", String(isOpen)
+    );
+
+    // Update waving speed after opening or closing.
+
+    container.querySelectorAll(".student.arrived")
+        .forEach(updateStudentWaving);
+
+}
+
+card.addEventListener("click", toggleCard);
+
+toggleButton.addEventListener("click", toggleCard);
+
+
+/* ==============================
+          ELEVEN STUDENTS
+============================== */
+
+const students = [
+
+    /* FIVE BOYS */
+
+    {
+        gender: "boy",
+        skin: "#d7a17f",
+        hair: "#3d302b",
+        shirt: "#8fb5a0",
+        pants: "#626c86",
+        style: "fringe"
+    },
+
+    {
+        gender: "boy",
+        skin: "#b77f5f",
+        hair: "#302722",
+        shirt: "#d995a0",
+        pants: "#726983",
+        style: "curly"
+    },
+
+    {
+        gender: "boy",
+        skin: "#efbb95",
+        hair: "#63473a",
+        shirt: "#e4b879",
+        pants: "#607a85",
+        style: "sidepart"
+    },
+
+    {
+        gender: "boy",
+        skin: "#c58d6b",
+        hair: "#362c29",
+        shirt: "#8da9cf",
+        pants: "#61596d",
+        style: "fringe"
+    },
+
+    {
+        gender: "boy",
+        skin: "#e0ac89",
+        hair: "#4d352d",
+        shirt: "#b59ac9",
+        pants: "#687084",
+        style: "curly"
+    },
+
+    /* SIX GIRLS */
+
+    {
+        gender: "girl",
+        skin: "#bf8767",
+        hair: "#302a25",
+        shirt: "#e5b178",
+        pants: "#657789",
+        style: "pigtails"
+    },
+
+    {
+        gender: "girl",
+        skin: "#f0bd9a",
+        hair: "#614638",
+        shirt: "#91b9b5",
+        pants: "#7a6c85",
+        style: "ponytail"
+    },
+
+    {
+        gender: "girl",
+        skin: "#9d6b51",
+        hair: "#2e2725",
+        shirt: "#d68c88",
+        pants: "#72789c",
+        style: "bob"
+    },
+
+    {
+        gender: "girl",
+        skin: "#d9a17b",
+        hair: "#4c3730",
+        shirt: "#a8b883",
+        pants: "#657786",
+        style: "pigtails"
+    },
+
+    {
+        gender: "girl",
+        skin: "#e5b38e",
+        hair: "#543d33",
+        shirt: "#9da9d3",
+        pants: "#7a6a75",
+        style: "bob"
+    },
+
+    {
+        gender: "girl",
+        skin: "#c08b68",
+        hair: "#352b28",
+        shirt: "#d3a1bc",
+        pants: "#5c7785",
+        style: "ponytail"
+    }
+
+];
+
+
+/* ==============================
+       GENERATE CHARACTERS
+============================== */
+
+students.forEach((student, index) => {
+
+    const character = document.createElement("div");
+
+    character.className = "student";
+
+    // Detect when the student finishes walking.
+
+    character.addEventListener("animationend", (event) => {
+
+        if (
+            event.target === character &&
+            event.animationName === "studentEntrance"
+        ) {
+
+            character.classList.add("arrived");
+
+            // Start waving at the correct speed.
+
+            updateStudentWaving(character);
 
         }
 
-        card.addEventListener("click", toggleCard);
-
-        toggleButton.addEventListener("click", toggleCard);
-
-
-        const students = [
-
-            {
-                gender: "boy",
-                skin: "#d7a17f",
-                hair: "#3d302b",
-                shirt: "#8fb5a0",
-                pants: "#626c86",
-                style: "fringe"
-            },
-
-            {
-                gender: "boy",
-                skin: "#b77f5f",
-                hair: "#302722",
-                shirt: "#d995a0",
-                pants: "#726983",
-                style: "curly"
-            },
-
-            {
-                gender: "boy",
-                skin: "#efbb95",
-                hair: "#63473a",
-                shirt: "#e4b879",
-                pants: "#607a85",
-                style: "sidepart"
-            },
-
-            {
-                gender: "boy",
-                skin: "#c58d6b",
-                hair: "#362c29",
-                shirt: "#8da9cf",
-                pants: "#61596d",
-                style: "fringe"
-            },
-
-            {
-                gender: "boy",
-                skin: "#e0ac89",
-                hair: "#4d352d",
-                shirt: "#b59ac9",
-                pants: "#687084",
-                style: "curly"
-            },
-
-            {
-                gender: "girl",
-                skin: "#bf8767",
-                hair: "#302a25",
-                shirt: "#e5b178",
-                pants: "#657789",
-                style: "pigtails"
-            },
-
-            {
-                gender: "girl",
-                skin: "#f0bd9a",
-                hair: "#614638",
-                shirt: "#91b9b5",
-                pants: "#7a6c85",
-                style: "ponytail"
-            },
-
-            {
-                gender: "girl",
-                skin: "#9d6b51",
-                hair: "#2e2725",
-                shirt: "#d68c88",
-                pants: "#72789c",
-                style: "bob"
-            },
+    });
 
-            {
-                gender: "girl",
-                skin: "#d9a17b",
-                hair: "#4c3730",
-                shirt: "#a8b883",
-                pants: "#657786",
-                style: "pigtails"
-            },
+    character.innerHTML = `
 
-            {
-                gender: "girl",
-                skin: "#e5b38e",
-                hair: "#543d33",
-                shirt: "#9da9d3",
-                pants: "#7a6a75",
-                style: "bob"
-            },
+        <div class="kid"
 
-            {
-                gender: "girl",
-                skin: "#c08b68",
-                hair: "#352b28",
-                shirt: "#d3a1bc",
-                pants: "#5c7785",
-                style: "ponytail"
-            }
+            data-hair="${student.style}"
 
-        ];
+            data-gender="${student.gender}"
 
+            style="
+                --skin: ${student.skin};
+                --hair: ${student.hair};
+                --shirt: ${student.shirt};
+                --pants: ${student.pants};
+                --delay: -${index * 0.23}s;
+            "
 
-        students.forEach((student, index) => {
+        >
 
-            const character = document.createElement("div");
+            <div class="kid-leg left"></div>
 
-            character.className = "student";
+            <div class="kid-leg right"></div>
 
-            character.addEventListener("animationend", (event) => {
+            <div class="kid-arm left"></div>
 
-                if (
-                    event.target === character &&
-                    event.animationName === "studentEntrance"
-                ) {
-                    character.classList.add("arrived");
-                }
+            <div class="kid-arm right"></div>
 
-            });
+            <div class="kid-neck"></div>
 
-            character.innerHTML = `
+            <div class="kid-shirt"></div>
 
-                <div class="kid"
+            <div class="kid-head">
 
-                    data-hair="${student.style}"
+                <div class="kid-hair"></div>
 
-                    data-gender="${student.gender}"
+                <div class="kid-clip"></div>
 
-                    style="
-                        --skin: ${student.skin};
-                        --hair: ${student.hair};
-                        --shirt: ${student.shirt};
-                        --pants: ${student.pants};
-                        --delay: -${index * 0.23}s;
-                    "
+                <div class="kid-eyes"></div>
 
-                >
+                <div class="kid-cheeks"></div>
 
-                    <div class="kid-leg left"></div>
+                <div class="kid-smile"></div>
 
-                    <div class="kid-leg right"></div>
+            </div>
 
-                    <div class="kid-arm left"></div>
+        </div>
 
-                    <div class="kid-arm right"></div>
+    `;
 
-                    <div class="kid-neck"></div>
+    // Boys enter from the left.
+    // Girls enter from the right.
 
-                    <div class="kid-shirt"></div>
+    const group = student.gender === "boy"
+        ? "leftStudents"
+        : "rightStudents";
 
-                    <div class="kid-head">
+    document.getElementById(group)
+        .appendChild(character);
 
-                        <div class="kid-hair"></div>
+});
 
-                        <div class="kid-clip"></div>
 
-                        <div class="kid-eyes"></div>
+/* ==============================
+        AUTOMATIC SCREEN FIT
+============================== */
 
-                        <div class="kid-cheeks"></div>
+const cheeringCrowd =
+    document.querySelector(".cheering-crowd");
 
-                        <div class="kid-smile"></div>
+const cardStage =
+    document.querySelector(".card-stage");
 
-                    </div>
 
-                </div>
+function fitEverything() {
 
-            `;
+    // Keep all 11 students in one row.
 
-            const group = student.gender === "boy"
-                ? "leftStudents"
-                : "rightStudents";
+    const kidScale = Math.max(
 
-            document.getElementById(group)
-                .appendChild(character);
+        0.07,
 
-        });
+        Math.min(
+            0.95,
+            (cheeringCrowd.clientWidth - 12) / (11 * 88),
+            (window.innerHeight * 0.18) / 145
+        )
 
-        const cheeringCrowd =
-            document.querySelector(".cheering-crowd");
+    );
 
-        const cardStage =
-            document.querySelector(".card-stage");
+    cheeringCrowd.style.setProperty(
+        "--kid-scale",
+        kidScale.toFixed(4)
+    );
 
-        function fitEverything() {
 
-            // Resize students to fit in one row.
+    // Adjust the card depending on screen size.
 
-            const kidScale = Math.max(
-                0.07,
-                Math.min(
-                    0.95,
-                    (cheeringCrowd.clientWidth - 12) / (11 * 88),
-                    (window.innerHeight * 0.18) / 145
-                )
-            );
+    const spread = window.matchMedia(
+        "(min-width: 761px)"
+    ).matches ? 2 : 1;
 
-            cheeringCrowd.style.setProperty(
-                "--kid-scale",
-                kidScale.toFixed(4)
-            );
+    const cardWidth = card.offsetWidth;
 
+    const cardHeight = card.offsetHeight;
 
-            const spread = window.matchMedia(
-                "(min-width: 761px)"
-            ).matches ? 2 : 1;
 
-            const cardWidth = card.offsetWidth;
-            const cardHeight = card.offsetHeight;
+    if (cardWidth && cardHeight) {
 
-            if (cardWidth && cardHeight) {
+        const cardScale = Math.max(
 
-                const cardScale = Math.max(
-                    0.03,
-                    Math.min(
-                        1,
-                        (cardStage.clientHeight - 8) / cardHeight,
-                        (cardStage.clientWidth - 8) /
-                        (cardWidth * spread)
-                    )
-                );
+            0.03,
 
-                cardStage.style.setProperty(
-                    "--card-scale",
-                    cardScale.toFixed(4)
-                );
+            Math.min(
+                1,
+                (cardStage.clientHeight - 8) / cardHeight,
+                (cardStage.clientWidth - 8) /
+                (cardWidth * spread)
+            )
 
-            }
+        );
 
-        }
+        cardStage.style.setProperty(
+            "--card-scale",
+            cardScale.toFixed(4)
+        );
 
-        fitEverything();
+    }
 
-        window.addEventListener("resize", fitEverything);
+}
 
-        if ("ResizeObserver" in window) {
+fitEverything();
 
-            const layoutObserver =
-                new ResizeObserver(fitEverything);
+window.addEventListener("resize", fitEverything);
 
-            layoutObserver.observe(cardStage);
-            layoutObserver.observe(card);
 
-        }
+/* ==============================
+       RESPONSIVE OBSERVER
+============================== */
 
+if ("ResizeObserver" in window) {
 
-        requestAnimationFrame(() => {
+    const layoutObserver =
+        new ResizeObserver(fitEverything);
 
-            requestAnimationFrame(() => {
+    layoutObserver.observe(cardStage);
 
-                cheeringCrowd.classList.add("crowd-enter");
+    layoutObserver.observe(card);
 
-            });
+}
 
-        });
+
+/* ==============================
+        START WALKING
+============================== */
+
+requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+        cheeringCrowd.classList.add("crowd-enter");
+
+    });
+
+});
