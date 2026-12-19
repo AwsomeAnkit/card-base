@@ -141,8 +141,10 @@ body {
 }
 
 @keyframes goldenSunGlow {
+
     0%, 100% {
         transform: scale(1);
+
         box-shadow:
             0 0 30px 15px #fff9d5,
             0 0 70px 35px #ffe399a0,
@@ -152,12 +154,14 @@ body {
 
     50% {
         transform: scale(1.05);
+
         box-shadow:
             0 0 45px 20px #fff9d5,
             0 0 100px 45px #ffe399a0,
             0 0 180px 80px #ffd49d60,
             0 0 260px 110px #ffb97830;
     }
+
 }
 
 /* CLOUDS */
@@ -250,11 +254,16 @@ body {
 
     background:
         linear-gradient(
-            90deg, #ffffff30, transparent 25%,
-            transparent 75%, #493f3a20
+            90deg,
+            #ffffff30,
+            transparent 25%,
+            transparent 75%,
+            #493f3a20
         ),
         repeating-linear-gradient(
-            0deg, transparent 0 28px, #ffffff20 28px 30px
+            0deg,
+            transparent 0 28px,
+            #ffffff20 28px 30px
         ),
         var(--wall);
 
@@ -490,7 +499,7 @@ body {
 }
 
 /* =================================
-              GREETING CARD
+             GREETING CARD
 ================================= */
 
 .scene {
@@ -512,14 +521,17 @@ body {
     position: relative;
     width: 400px;
     max-width: 90vw;
+
     transform-style: preserve-3d;
     transition: transform 1.5s ease-in-out;
+
     cursor: pointer;
 }
 
 .inside {
     min-height: 570px;
     padding: 35px 25px;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -527,9 +539,11 @@ body {
 
     background: #fff5e6;
     color: #754940;
+
     border: 1px solid #d8ae9c;
     border-left: none;
     border-radius: 0 12px 12px 0;
+
     box-shadow: 8px 12px 24px #0002;
 }
 
@@ -538,6 +552,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 18px;
+
     opacity: 0;
     transform: translateY(15px);
 
@@ -582,6 +597,8 @@ body {
     color: #986b60;
 }
 
+/* MOVING COVER */
+
 .cover {
     position: absolute;
     inset: 0;
@@ -602,15 +619,19 @@ body {
 .back {
     position: absolute;
     inset: 0;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+
     padding: 35px 25px;
     gap: 14px;
+
     border: 1px solid #d8ae9c;
     border-radius: 12px;
+
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
@@ -618,9 +639,7 @@ body {
 .front {
     background:
         radial-gradient(
-            circle at 50% 30%,
-            #fff1e8,
-            transparent 65%
+            circle at 50% 30%, #fff1e8, transparent 65%
         ),
         linear-gradient(
             145deg, #f8e5d9, #efd0c2
@@ -648,10 +667,25 @@ body {
     pointer-events: none;
 }
 
-.top-left { top: 18px; left: 18px; }
-.top-right { top: 18px; right: 18px; }
-.bottom-left { bottom: 18px; left: 18px; }
-.bottom-right { bottom: 18px; right: 18px; }
+.top-left {
+    top: 18px;
+    left: 18px;
+}
+
+.top-right {
+    top: 18px;
+    right: 18px;
+}
+
+.bottom-left {
+    bottom: 18px;
+    left: 18px;
+}
+
+.bottom-right {
+    bottom: 18px;
+    right: 18px;
+}
 
 .dear-sir {
     font-family: Georgia, serif;
@@ -664,9 +698,11 @@ body {
     width: 90px;
     height: 90px;
     flex-shrink: 0;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: #f2d4ca;
     border: 1px solid #d8a99e;
     border-radius: 50%;
@@ -749,6 +785,8 @@ body {
     color: #986b60;
 }
 
+/* BACK COVER */
+
 .back {
     background: linear-gradient(
         145deg, #f3dbd0, #e8bfb1
@@ -795,7 +833,7 @@ body {
     transition-delay: 1s;
 }
 
-/* BUTTON */
+/* OPEN AND CLOSE BUTTON */
 
 .toggle-button {
     position: relative;
@@ -844,10 +882,12 @@ body {
     position: relative;
     z-index: 1;
     width: min(100%, 1100px);
+
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: flex-end;
+
     gap: 2px;
     padding: 4px 0 6px;
     overflow: visible;
@@ -863,8 +903,13 @@ body {
     text-align: center;
 }
 
-.cheer-left { flex: 5 1 0; }
-.cheer-right { flex: 6 1 0; }
+.cheer-left {
+    flex: 5 1 0;
+}
+
+.cheer-right {
+    flex: 6 1 0;
+}
 
 .cheer-message {
     display: inline-block;
@@ -872,14 +917,17 @@ body {
     white-space: normal;
     margin-bottom: 6px;
     padding: 5px 10px;
+
     background: #fff8ef;
     border: 1px solid #dfb9a9;
     border-radius: 22px 22px 22px 6px;
     color: #8d6256;
+
     font-family: Georgia, serif;
     font-style: italic;
     font-size: clamp(9px, 1.3vw, 14px);
     line-height: 1.3;
+
     box-shadow: 0 5px 15px #805c5210;
 }
 
@@ -910,7 +958,9 @@ body {
     bottom: 0;
     width: calc(49px * var(--kid-scale));
     height: calc(8px * var(--kid-scale));
+
     transform: translateX(-50%);
+
     border-radius: 50%;
     background: #8d625620;
 }
@@ -923,6 +973,7 @@ body {
     width: 88px;
     height: 132px;
     z-index: 1;
+
     transform-origin: center bottom;
     scale: var(--kid-scale);
 }
@@ -952,8 +1003,13 @@ body {
     border-radius: 50%;
 }
 
-.kid-head::before { left: -4px; }
-.kid-head::after { right: -4px; }
+.kid-head::before {
+    left: -4px;
+}
+
+.kid-head::after {
+    right: -4px;
+}
 
 /* HAIR */
 
@@ -1213,13 +1269,27 @@ body {
 /* WAVING ANIMATION */
 
 @keyframes waveLeft {
-    0%, 100% { transform: rotate(125deg); }
-    50% { transform: rotate(158deg); }
+
+    0%, 100% {
+        transform: rotate(125deg);
+    }
+
+    50% {
+        transform: rotate(158deg);
+    }
+
 }
 
 @keyframes waveRight {
-    0%, 100% { transform: rotate(-125deg); }
-    50% { transform: rotate(-158deg); }
+
+    0%, 100% {
+        transform: rotate(-125deg);
+    }
+
+    50% {
+        transform: rotate(-158deg);
+    }
+
 }
 
 .main-container.celebrating .student.arrived .kid-arm.left,
@@ -1318,6 +1388,7 @@ body {
 }
 
 @keyframes walkBody {
+
     0%, 100% {
         transform: translateY(0) rotate(-1deg);
     }
@@ -1325,6 +1396,7 @@ body {
     50% {
         transform: translateY(-3px) rotate(1deg);
     }
+
 }
 
 @keyframes walkLeg {
@@ -1388,6 +1460,8 @@ body {
 
 }
 
+/* SMALL MOBILE DEVICES */
+
 @media (max-width: 360px) {
 
     .front {
@@ -1413,6 +1487,8 @@ body {
     }
 
 }
+
+/* SHORT SCREENS */
 
 @media (max-height: 450px) {
 
@@ -1443,56 +1519,154 @@ body {
 }
 
 /* =================================
-     PHONE AND DESKTOP SITE FIX
+     SMOOTH PHONE CARD OPENING
 ================================= */
 
 .main-container.single-page-card .main {
+
     width: min(400px, 100%);
     max-width: none;
+
+    transition: transform 1.5s ease-in-out;
+
 }
 
-/* Prevent the card from shifting sideways. */
+/* Centre both pages */
 
 .main-container.single-page-card .main.open {
-    transform: none;
+
+    transform: translateX(50%);
+
 }
+
+/* Inside page */
 
 .main-container.single-page-card .inside {
+
     border-left: 1px solid #d8ae9c;
     border-radius: 12px;
+
 }
 
-/* Prevent the reversed cover on phones. */
+.main-container.single-page-card .main.open .inside {
 
-.main-container.single-page-card .back {
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+
+}
+
+/* Hide reversed cover */
+
+.main-container.single-page-card .cover .back {
+
     display: none;
+
 }
+
+.phone-back {
+
+    display: none;
+
+}
+
+/* Smooth resizing animation */
+
+.main-container.single-page-card .scene {
+
+    transition: transform 1.5s ease-in-out;
+
+}
+
+/* =================================
+           SMOOTH FRONT COVER
+================================= */
+
+/* Closing: expand during the second half */
 
 .main-container.single-page-card .cover {
+
     border-radius: 12px;
+
     visibility: visible;
     opacity: 1;
+
+    transform: scaleX(1);
+    transform-origin: left center;
 
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 
     transition:
-        transform 1.5s ease-in-out,
-        visibility 0s;
+        transform 0.75s ease-out 0.75s,
+        visibility 0s linear 0.75s;
+
 }
 
-/* Stop the cover at 90 degrees and hide it. */
+/* Opening: fold during the first half */
 
 .main-container.single-page-card .main.open .cover {
-    transform: rotateY(-90deg);
+
+    transform: scaleX(0);
+
+    visibility: hidden;
+    opacity: 1;
 
     border-radius: 12px;
+
+    transition:
+        transform 0.75s ease-in,
+        visibility 0s linear 0.75s;
+
+    pointer-events: none;
+
+}
+
+/* =================================
+          SMOOTH LEFT PAGE
+================================= */
+
+/* Closing: fold the left page first */
+
+.main-container.single-page-card .phone-back {
+
+    display: flex;
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    left: auto;
+
+    width: 100%;
+
+    border-radius: 12px 0 0 12px;
+    border-right: none;
+
+    transform: scaleX(0);
+    transform-origin: right center;
+
     visibility: hidden;
     opacity: 1;
 
     transition:
-        transform 1.5s ease-in-out,
-        visibility 0s linear 1.5s;
+        transform 0.75s ease-in,
+        visibility 0s linear 0.75s;
 
     pointer-events: none;
+
+}
+
+/* Opening: gradually unfold the left page */
+
+.main-container.single-page-card .main.open .phone-back {
+
+    transform: scaleX(1);
+
+    visibility: visible;
+    opacity: 1;
+
+    transition:
+        transform 0.75s ease-out 0.75s,
+        visibility 0s linear 0.75s;
+
 }

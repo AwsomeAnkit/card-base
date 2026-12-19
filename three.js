@@ -8,6 +8,21 @@ const container =
 
 
 /* ==============================
+         MOBILE LEFT PAGE
+============================== */
+
+// Create a separate left page for phones.
+// This prevents the card from showing reversed text.
+
+const phoneBack = card.querySelector(".cover .back")
+    .cloneNode(true);
+
+phoneBack.classList.add("phone-back");
+
+card.appendChild(phoneBack);
+
+
+/* ==============================
        CONTROL WAVING SPEED
 ============================== */
 
@@ -49,8 +64,14 @@ function toggleCard() {
         "aria-expanded", String(isOpen)
     );
 
+    // Update student waving speed.
+
     container.querySelectorAll(".student.arrived")
         .forEach(updateStudentWaving);
+
+    // Automatically resize the card.
+
+    fitEverything();
 
 }
 
@@ -181,6 +202,8 @@ students.forEach((student, index) => {
 
     character.className = "student";
 
+    // Detect when a student finishes walking.
+
     character.addEventListener("animationend", (event) => {
 
         if (
@@ -244,6 +267,9 @@ students.forEach((student, index) => {
 
     `;
 
+    // Boys enter from the left.
+    // Girls enter from the right.
+
     const group = student.gender === "boy"
         ? "leftStudents"
         : "rightStudents";
@@ -265,16 +291,17 @@ const cardStage =
     document.querySelector(".card-stage");
 
 
-// Detect small screens and touchscreen devices.
+// Detect mobile devices and touchscreens.
 
 const singlePageQuery = window.matchMedia(
     "(max-width: 760px), (hover: none) and (pointer: coarse)"
 );
 
 
-// Detect touchscreen input even in Desktop Site mode.
+// Detect touch input even in Desktop Site.
 
 let touchInputUsed = false;
+
 
 function useSinglePageCard() {
 
@@ -289,7 +316,7 @@ function useSinglePageCard() {
 
 function fitEverything() {
 
-    // Use the correct opening mode.
+    // Detect the current device mode.
 
     const singlePage = useSinglePageCard();
 
@@ -298,7 +325,7 @@ function fitEverything() {
     );
 
 
-    // Keep all 11 students in one row.
+    // Keep all 11 students in a single row.
 
     const kidScale = Math.max(
 
@@ -318,10 +345,18 @@ function fitEverything() {
     );
 
 
-    // Desktop uses two pages.
-    // Phones use one page, including Desktop Site mode.
+    /* ==============================
+           FULL CARD VIEW FIX
+    ============================== */
 
-    const spread = singlePage ? 1 : 2;
+    // One page when closed on phone.
+    // Two pages when opened on phone.
+    // Desktop always reserves space for two pages.
+
+    const spread = singlePage
+        ? (card.classList.contains("open") ? 2 : 1)
+        : 2;
+
 
     const cardWidth = card.offsetWidth;
 
